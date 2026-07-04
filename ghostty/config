@@ -1,0 +1,40 @@
+# Ghostty — mirrors the prior Alacritty setup (Catppuccin Mocha).
+
+# ── Theme ──────────────────────────────────────────────────────────────
+# Bundled Catppuccin Mocha (ships with Ghostty, no external file needed).
+theme = Catppuccin Mocha
+
+# ── Font ───────────────────────────────────────────────────────────────
+font-family = "Cascadia Code NF"
+font-family-bold = "Cascadia Code NF"
+font-family-italic = "Cascadia Code NF"
+font-family-bold-italic = "Cascadia Code NF"
+# Variable font: dial the base weight to 500 (Medium). Bold faces bump above this.
+font-variation = wght=500
+font-variation-italic = wght=500
+font-size = 11
+
+# ── Window ─────────────────────────────────────────────────────────────
+background-opacity = 0.92
+# Blur is drawn by Hyprland (see layerrule in hyprland.conf); this hint is
+# used on platforms that support native blur.
+background-blur-radius = 20
+window-padding-x = 14
+window-padding-y = 14
+window-padding-balance = true
+window-decoration = none
+
+# Copy selection straight to the system clipboard (matches Alacritty).
+copy-on-select = clipboard
+
+# ── Shell integration ──────────────────────────────────────────────────
+# Ghostty auto-injects fish integration via vendor_conf.d; pin it explicitly.
+shell-integration = fish
+shell-integration-features = cursor,sudo,title
+
+# ── Keybindings ────────────────────────────────────────────────────────
+# Word-wise editing parity with the old Alacritty binds:
+#   Ctrl+Backspace -> delete word back (Ctrl+W)
+#   Ctrl+Delete    -> delete word forward (Alt+d)
+keybind = ctrl+backspace=text:\x17
+keybind = ctrl+delete=text:\x1bd
